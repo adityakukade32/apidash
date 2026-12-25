@@ -125,6 +125,8 @@ User clicks Send →
         Response pane UI rebuilds with new data
 ```
 
+The multipart path in `sendHttpRequestV1` buffers the HTTP response through `Response.fromStream` to preserve the original redirect flag and headers.
+
 ## Data Models
 
 Models are defined using **Freezed** for immutability and **json_serializable** for JSON conversion.

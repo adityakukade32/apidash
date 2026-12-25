@@ -268,6 +268,22 @@ void main() {
   });
 
   group('convertStreamedResponse', () {
+    test('preserves redirect metadata when buffering a response', () async {
+      final streamedResponse = StreamedResponse(
+        Stream.value('Moved'.codeUnits),
+        307,
+        isRedirect: true,
+        headers: {'location': '/uploads/42'},
+      );
+
+      final response = await convertStreamedResponse(streamedResponse);
+
+      expect(response.isRedirect, isTrue);
+      expect(response.statusCode, 307);
+      expect(response.headers['location'], '/uploads/42');
+      expect(response.body, 'Moved');
+    });
+
     test('Converts StreamedResponse into Response correctly', () async {
       final bodyBytes = "Hello".codeUnits; // "Hello"
       final streamedResponse = StreamedResponse(
@@ -281,6 +297,7 @@ void main() {
       final response = await convertStreamedResponse(streamedResponse);
 
       expect(response.statusCode, 200);
+      expect(response.isRedirect, isFalse);
       expect(response.body, 'Hello');
       expect(response.headers['content-type'], 'text/plain');
       expect(response.reasonPhrase, 'OK');

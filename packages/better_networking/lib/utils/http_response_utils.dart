@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:xml/xml.dart';
@@ -36,17 +35,4 @@ String? formatBody(String? body, MediaType? mediaType) {
 
 Future<http.Response> convertStreamedResponse(
   http.StreamedResponse streamedResponse,
-) async {
-  Uint8List bodyBytes = await streamedResponse.stream.toBytes();
-
-  http.Response response = http.Response.bytes(
-    bodyBytes,
-    streamedResponse.statusCode,
-    headers: streamedResponse.headers,
-    persistentConnection: streamedResponse.persistentConnection,
-    reasonPhrase: streamedResponse.reasonPhrase,
-    request: streamedResponse.request,
-  );
-
-  return response;
-}
+) => http.Response.fromStream(streamedResponse);
