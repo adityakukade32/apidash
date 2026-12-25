@@ -68,8 +68,7 @@ HttpRequestModel convertCurlToHttpRequestModel(Curl curl) {
 
 /// Splits content into individual curl commands.
 ///
-/// Handles both single and multiple curl commands by splitting on 'curl '
-/// while preserving the delimiter for proper parsing.
+/// Recognizes each command line using the same prefix as [Curl.parse].
 ///
 /// Returns a list of curl command strings.
 List<String> splitCurlCommands(String content) {
@@ -83,7 +82,7 @@ List<String> splitCurlCommands(String content) {
     final trimmedLine = line.trim();
 
     // Start of a new curl command
-    if (trimmedLine.startsWith('curl ')) {
+    if (Curl.hasCommandPrefix(trimmedLine)) {
       // Save previous command if exists
       if (buffer.isNotEmpty) {
         commands.add(buffer.toString().trim());
@@ -100,12 +99,6 @@ List<String> splitCurlCommands(String content) {
   // Add last command if exists
   if (buffer.isNotEmpty) {
     commands.add(buffer.toString().trim());
-  }
-
-  // If no commands were found, try treating the whole content as one command
-  // only if it starts with 'curl '
-  if (commands.isEmpty && content.trim().startsWith('curl ')) {
-    return [content];
   }
 
   return commands;

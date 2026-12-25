@@ -74,6 +74,10 @@ abstract class Curl with _$Curl {
   /// Creates a [Curl] instance from a JSON map.
   factory Curl.fromJson(Map<String, dynamic> json) => _$CurlFromJson(json);
 
+  /// A command begins with curl followed by a shell space or tab.
+  static bool hasCommandPrefix(String text) =>
+      text.startsWith('curl ') || text.startsWith('curl\t');
+
   /// Attempts to parse [curlString] as a [Curl] instance.
   ///
   /// Returns `null` if parsing fails instead of throwing an exception.
@@ -93,13 +97,13 @@ abstract class Curl with _$Curl {
   /// print(Curl.parse('1f')); // [Exception] is thrown
   /// ```
   static Curl parse(String curlString) {
-    if (!curlString.startsWith('curl ')) {
-      throw FormatException("curlString doesn't start with 'curl '");
+    if (!hasCommandPrefix(curlString)) {
+      throw const FormatException('Expected curl followed by a space or tab');
     }
 
     final parser = _buildArgParser();
 
-    final tokens = splitAsCommandLineArgs(curlString.replaceFirst('curl ', ''));
+    final tokens = splitAsCommandLineArgs(curlString.substring('curl'.length));
 
     // Filter out unrecognized flags before parsing to avoid ArgParser errors
     final recognizedOptions = parser.options.keys.toSet();

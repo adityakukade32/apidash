@@ -653,6 +653,18 @@ info:
       expect(viewmodel.currentMessages.length, greaterThan(1));
     });
 
+    test('a tab after curl still produces import actions', () async {
+      final viewmodel = container.read(chatViewmodelProvider.notifier);
+      await viewmodel.sendMessage(
+        text: 'curl\t-X POST https://example.com/items',
+        type: ChatMessageType.importCurl,
+      );
+
+      final reply = viewmodel.currentMessages.last;
+      expect(reply.messageType, ChatMessageType.importCurl);
+      expect(reply.actions, isNotEmpty);
+    });
+
     test('sendMessage should detect OpenAPI paste in import flow', () async {
       final viewmodel = container.read(chatViewmodelProvider.notifier);
 

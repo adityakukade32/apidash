@@ -256,6 +256,14 @@ void main() {
     expect(() => Curl.parse('1f'), throwsException);
   });
 
+  test('accepts a tab after curl but requires a command boundary', () {
+    final request = Curl.parse('curl\t-X POST https://example.com/items');
+    expect(request.method, 'POST');
+    expect(request.uri.path, '/items');
+    expect(Curl.tryParse('curling https://example.com'), isNull);
+    expect(Curl.tryParse('curl\nhttps://example.com'), isNull);
+  });
+
   test('tryParse return null when parses wrong input', () async {
     expect(Curl.tryParse('1f'), null);
   });

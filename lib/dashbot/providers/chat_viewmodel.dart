@@ -99,7 +99,7 @@ class ChatViewmodel extends StateNotifier<ChatState> {
       ),
     );
     final importFlowActive = lastSystemImport.id.isNotEmpty;
-    if (text.trim().startsWith('curl ') &&
+    if (Curl.hasCommandPrefix(text.trim()) &&
         (type == ChatMessageType.importCurl || importFlowActive)) {
       await handlePotentialCurlPaste(text);
       return;
@@ -497,7 +497,7 @@ class ChatViewmodel extends StateNotifier<ChatState> {
   Future<void> handlePotentialCurlPaste(String text) async {
     // quick check
     final trimmed = text.trim();
-    if (!trimmed.startsWith('curl ')) return;
+    if (!Curl.hasCommandPrefix(trimmed)) return;
     // Show loading while parsing and generating insights
     state = state.copyWith(isGenerating: true, currentStreamingResponse: '');
     try {
@@ -505,7 +505,7 @@ class ChatViewmodel extends StateNotifier<ChatState> {
       final curl = Curl.tryParse(trimmed);
       if (curl == null) {
         _appendSystem(
-          'I couldn\'t parse that cURL command. Please check that it:\n- Starts with `curl `\n- Has balanced quotes (wrap JSON bodies in single quotes)\n- Uses backslashes for multi-line commands (if any)\n\nFix the command and paste it again below.\n\nExample:\n\ncurl -X POST https://api.apidash.dev/users \\\n  -H \'Content-Type: application/json\'',
+          'I couldn\'t parse that cURL command. Please check that it:\n- Starts with `curl` followed by a space or tab\n- Has balanced quotes (wrap JSON bodies in single quotes)\n- Uses backslashes for multi-line commands (if any)\n\nFix the command and paste it again below.\n\nExample:\n\ncurl -X POST https://api.apidash.dev/users \\\n  -H \'Content-Type: application/json\'',
           ChatMessageType.importCurl,
         );
         return;

@@ -222,6 +222,8 @@ User selects file → Import dialog →
         Added to collection via CollectionStateNotifier
 ```
 
+The batch importer and Dashbot use `Curl.hasCommandPrefix` from `curl_parser` to recognize a space or tab after `curl`.
+
 ## Packages Overview
 
 The monorepo contains reusable packages managed by Melos:

@@ -346,6 +346,21 @@ curl -X POST https://api.example.com/users -d '{"name":"John"}'
       expect(result[0].contains('Content-Type'), true);
     });
 
+    test('imports tab-separated commands alongside space-separated ones', () {
+      final requests = CurlIO().getHttpRequestModelList(
+        'curl https://example.com/one\r\n'
+        '  curl\t-X POST https://example.com/two\r\n'
+        'curl https://example.com/three',
+      );
+
+      expect(requests?.map((r) => r.url), [
+        'https://example.com/one',
+        'https://example.com/two',
+        'https://example.com/three',
+      ]);
+      expect(requests![1].method, HTTPVerb.post);
+    });
+
     test('Non-curl content should return empty list', () {
       const input = 'This is not a curl command';
       final result = splitCurlCommands(input);
