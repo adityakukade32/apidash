@@ -81,7 +81,6 @@ fun main() {
 
     val url = "https://api.apidash.dev/country/filtercodes".toHttpUrl().newBuilder()
             .addQueryParameter("country", "United States")
-            .addQueryParameter("country", "India")
             .build()
 
     val request = Request.Builder()

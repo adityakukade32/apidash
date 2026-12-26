@@ -165,6 +165,42 @@ void main() {
         expect(getValidRequestUri(url6, [kvRow6]), (uri6Expected, null));
       },
     );
+    test('enabled rows replace only matching URL keys and keep repeats', () {
+      const model = HttpRequestModel(
+        url: 'https://example.com/?tag=old&tag=older&lang=en&lang=fr',
+        params: [
+          NameValueModel(name: 'tag', value: 'one'),
+          NameValueModel(name: 'lang', value: 'de'),
+          NameValueModel(name: 'tag', value: 'two'),
+          NameValueModel(name: 'page', value: '2'),
+        ],
+        isParamEnabledList: [true, false, true, true],
+      );
+      const expected = {
+        'tag': ['one', 'two'],
+        'lang': ['en', 'fr'],
+        'page': ['2'],
+      };
+
+      final (uri, error) = getValidRequestUri(model.url, model.enabledParams);
+      expect(error, isNull);
+      expect(uri!.queryParametersAll, expected);
+      expect(model.enabledParamsMap, expected);
+    });
+
+    test('an enabled empty value replaces a nonempty URL value', () {
+      const model = HttpRequestModel(
+        url: 'https://example.com/?q=old',
+        params: [NameValueModel(name: 'q', value: '')],
+      );
+
+      expect(model.enabledParamsMap, {
+        'q': [''],
+      });
+      final (uri, _) = getValidRequestUri(model.url, model.enabledParams);
+      expect(uri!.queryParametersAll, model.enabledParamsMap);
+    });
+
     test('Testing getValidRequestUri when kvrow is null', () {
       String url7 = "api.apidash.dev/country/data?code=US";
       Uri uri7Expected = Uri(

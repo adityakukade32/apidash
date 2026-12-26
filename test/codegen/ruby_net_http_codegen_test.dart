@@ -70,7 +70,7 @@ require "net/http"
 url = URI("https://api.apidash.dev/country/filtercodes")
 
 params = {
- "country" => ["United States", "India"],
+ "country" => ["United States"],
 }
 url.query = URI.encode_www_form(params)
 https = Net::HTTP.new(url.host, url.port)

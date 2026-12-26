@@ -86,7 +86,7 @@ echo $response . "\n";
 $uri = 'https://api.apidash.dev/country/filtercodes';
 
 $queryParams = [
-'country' => ['United States', 'India']
+'country' => ['United States']
 ];
 $queryParts = [];
 foreach ($queryParams as $key => $values) {

@@ -79,7 +79,7 @@ use GuzzleHttp\Psr7\Request;
 
 
 $queryParams = [
-'country' => ['United States', 'India']
+'country' => ['United States']
 ];
 $queryParts = [];
 foreach ($queryParams as $key => $values) {

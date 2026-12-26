@@ -52,13 +52,9 @@ void main() {
     test('GET 3', () {
       const expectedCode = r"""{
   "method": "GET",
-  "url": "https://api.apidash.dev/country/filtercodes?country=India&country=United+States",
+  "url": "https://api.apidash.dev/country/filtercodes?country=United+States",
   "httpVersion": "HTTP/1.1",
   "queryString": [
-    {
-      "name": "country",
-      "value": "India"
-    },
     {
       "name": "country",
       "value": "United States"

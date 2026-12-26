@@ -52,7 +52,7 @@ print('Response Body:', response.text)
       const expectedCode = r"""import requests
 
 url = 'https://api.apidash.dev/country/filtercodes'
-params = { 'country': ['United States', 'India'] }
+params = { 'country': ['United States'] }
 response = requests.get(url, params=params)
 
 print('Status Code:', response.status_code)

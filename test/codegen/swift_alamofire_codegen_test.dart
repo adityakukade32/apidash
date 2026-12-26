@@ -84,7 +84,6 @@ import Alamofire
 var urlComponents = URLComponents(string: "https://api.apidash.dev/country/filtercodes")!
 var queryItems = [URLQueryItem]()
 queryItems.append(URLQueryItem(name: "country", value: "United States"))
-queryItems.append(URLQueryItem(name: "country", value: "India"))
 
 urlComponents.queryItems = queryItems
 let url = urlComponents.url!

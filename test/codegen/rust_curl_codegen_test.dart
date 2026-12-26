@@ -93,7 +93,7 @@ fn main() {
    let base_url = "https://api.apidash.dev/country/filtercodes"; 
   
   let params: Vec<(&str, Vec<&str>)> = vec![
-    ("country", vec!["United States", "India", ]),
+    ("country", vec!["United States", ]),
   ];
   let query_string: String = params.iter().flat_map(|(key, values)| values.iter().map(move |val| format!("{}={}", key, val)))      .collect::<Vec<_>>().join("&");
   let url = format!("{}?{}", base_url, query_string);

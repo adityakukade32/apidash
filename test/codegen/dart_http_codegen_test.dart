@@ -77,10 +77,7 @@ void main() async {
   var uri = Uri.parse('https://api.apidash.dev/country/filtercodes');
 
   var queryParams = {
-    'country': [
-      'United States',
-      'India',
-    ]
+    'country': ['United States']
   };
   var urlQueryParams = Map<String, dynamic>.from(uri.queryParameters);
   urlQueryParams.addAll(queryParams);

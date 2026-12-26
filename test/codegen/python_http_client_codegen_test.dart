@@ -56,7 +56,7 @@ print(data.decode("utf-8"))
     test('GET 3', () {
       const expectedCode = r"""import http.client
 from urllib.parse import urlencode
-params = { 'country': ['United States', 'India'] }
+params = { 'country': ['United States'] }
 queryParamsStr = '?' + urlencode(params,doseq=True)
 
 conn = http.client.HTTPSConnection("api.apidash.dev")

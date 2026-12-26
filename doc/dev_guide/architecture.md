@@ -125,6 +125,8 @@ User clicks Send →
         Response pane UI rebuilds with new data
 ```
 
+Request URL construction and `HttpRequestModel.enabledParamsMap` share `resolveQueryParameters`. Enabled Params rows override matching URL keys. Repeated values from the selected source are preserved.
+
 ## Data Models
 
 Models are defined using **Freezed** for immutability and **json_serializable** for JSON conversion.

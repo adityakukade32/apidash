@@ -81,7 +81,6 @@ string baseUri = "https://api.apidash.dev/country/filtercodes";
 var query = new Dictionary<string, List<string>>();
     query["country"] = new List<string>();
       query["country"].Add("United States");
-      query["country"].Add("India");
 
 var queryString = string.Join("&", query.SelectMany(kv => kv.Value.Select(v => string.Format("{0}={1}", kv.Key, v))));
 string uri = string.Format("{0}?{1}", baseUri, queryString);

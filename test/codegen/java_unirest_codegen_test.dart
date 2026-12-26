@@ -63,7 +63,6 @@ public class Main {
         final String requestURL = "https://api.apidash.dev/country/filtercodes";
         HttpResponse<JsonNode> response = Unirest.get(requestURL)
               .queryString("country", "United States")
-              .queryString("country", "India")
                       .asJson();
         System.out.println(response.getStatus());
         System.out.println(response.getBody());

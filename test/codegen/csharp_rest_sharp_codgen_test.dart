@@ -95,7 +95,6 @@ class Program
       var request = new RestRequest("/country/filtercodes", Method.Get);
 
       request.AddQueryParameter("country", "United States");
-      request.AddQueryParameter("country", "India");
 
       var response = await client.ExecuteAsync(request);
       Console.WriteLine("Status Code: " + (int)response.StatusCode);

@@ -113,7 +113,6 @@ var queryItems = [URLQueryItem]()
 
 
 queryItems.append(URLQueryItem(name: "country", value: "United States"))
-queryItems.append(URLQueryItem(name: "country", value: "India"))
 
 urlComponents.queryItems = queryItems
 let requestUrl = urlComponents.url!

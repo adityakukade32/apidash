@@ -75,7 +75,7 @@ end
 
 response = conn.get(REQUEST_URL) do |req|
   req.params = {
-    "country" => ["United States", "India"],
+    "country" => ["United States"],
     }
 end
 

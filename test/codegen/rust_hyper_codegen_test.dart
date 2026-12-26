@@ -95,7 +95,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut url = Url::parse("https://api.apidash.dev/country/filtercodes")?;
         
     url.query_pairs_mut().append_pair("country", "United States");
-    url.query_pairs_mut().append_pair("country", "India");
         let req_builder = Request::builder()
         .method("GET").uri(url.as_str())
         .body(Body::empty())?;

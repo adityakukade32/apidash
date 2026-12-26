@@ -76,10 +76,7 @@ void main() async {
 void main() async {
   try {
     final queryParams = {
-      'country': [
-        'United States',
-        'India',
-      ]
+      'country': ['United States']
     };
     final response = await dio.Dio().get(
       'https://api.apidash.dev/country/filtercodes',

@@ -103,7 +103,6 @@ func main() {
 query := url.Query()
 
 query.Add("country", "United States")
-query.Add("country", "India")
 
 url.RawQuery = query.Encode()
   req, _ := http.NewRequest("GET", url.String(), nil)

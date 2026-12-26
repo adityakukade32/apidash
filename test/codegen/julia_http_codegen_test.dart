@@ -56,7 +56,7 @@ println("Response Body: \n$(String(response.body))")
 url = "https://api.apidash.dev/country/filtercodes"
 
 params = Dict(
-    "country" =>["United States","India"],
+    "country" =>["United States"],
 )
 
 response = HTTP.request("GET", url, query=params, status_exception=false)

@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart' show mergeMaps;
 import 'package:seed/seed.dart';
 import '../consts.dart';
 import 'http_request_utils.dart';
@@ -40,6 +39,13 @@ String getWebSocketUrl(
   return "${defaultWsScheme.name}://$url";
 }
 
+/// Enabled Params rows replace all URL values for the same key.
+/// Repeated values within the winning source retain their order.
+Map<String, List<String>> resolveQueryParameters(
+  Uri uri,
+  List<NameValueModel>? enabledParams,
+) => {...uri.queryParametersAll, ...?rowsToRequestMap(enabledParams)};
+
 (Uri?, String?) getValidRequestUri(
   String? url,
   List<NameValueModel>? requestParams, {
@@ -73,13 +79,7 @@ String getWebSocketUrl(
     uri = uri.removeFragment();
   }
 
-  Map<String, List<String>> queryParams = uri.queryParametersAll;
-
-  Map<String, List<String>>? requestQueryParams = rowsToRequestMap(requestParams);
- if (requestQueryParams != null) {
-  queryParams = mergeMaps(queryParams, requestQueryParams, value: (v1, v2) => v1 + v2);
-}
-  
+  final queryParams = resolveQueryParameters(uri, requestParams);
   if (queryParams.isNotEmpty) {
     uri = uri.replace(queryParameters: queryParams);
   }

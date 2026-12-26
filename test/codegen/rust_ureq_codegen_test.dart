@@ -59,7 +59,6 @@ fn main() -> Result<(), ureq::Error> {
     let url = "https://api.apidash.dev/country/filtercodes";
     let response = ureq::get(url)
         .query("country", "United States")
-        .query("country", "India")
         .call()?;
 
     println!("Response Status: {}", response.status());

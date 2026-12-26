@@ -35,7 +35,7 @@ void main() {
 
     test('GET 3', () {
       const expectedCode =
-          r"""curl --url 'https://api.apidash.dev/country/filtercodes?country=India&country=United+States'""";
+          r"""curl --url 'https://api.apidash.dev/country/filtercodes?country=United+States'""";
       expect(
         codeGen.getCode(
           CodegenLanguage.curl,

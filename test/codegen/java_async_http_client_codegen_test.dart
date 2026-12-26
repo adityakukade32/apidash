@@ -100,7 +100,6 @@ public class Main {
             BoundRequestBuilder requestBuilder = asyncHttpClient.prepare("GET", url);
            
             requestBuilder.addQueryParam("country", "United States"); 
-            requestBuilder.addQueryParam("country", "India"); 
             Future<Response> whenResponse = requestBuilder.execute();
             Response response = whenResponse.get();
             InputStream is = response.getResponseBodyAsStream();

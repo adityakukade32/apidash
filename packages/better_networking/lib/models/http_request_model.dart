@@ -2,7 +2,12 @@ import 'dart:convert';
 import 'package:seed/seed.dart';
 import '../extensions/extensions.dart';
 import '../utils/utils.dart'
-    show rowsToFormDataMapList, rowsToMap, getEnabledRows,rowsToRequestMap;
+    show
+        rowsToFormDataMapList,
+        rowsToMap,
+        getEnabledRows,
+        rowsToRequestMap,
+        resolveQueryParameters;
 import '../consts.dart';
 import 'auth/api_auth_model.dart';
 
@@ -39,21 +44,8 @@ abstract class HttpRequestModel with _$HttpRequestModel {
       getEnabledRows(params, isParamEnabledList);
 
   Map<String, String> get enabledHeadersMap => rowsToMap(enabledHeaders) ?? {};
-Map<String, List<String>> get enabledParamsMap {  
-  var extractedParams = Uri.parse(url).queryParametersAll;  
-  var userParams = rowsToRequestMap(enabledParams) ?? {};  
-  
-  extractedParams.forEach((key, values) {
-    if (userParams.containsKey(key)) {
-      userParams[key]!.addAll(values);
-    } else {
-      userParams[key] = List.from(values);
-    }
-  });
-  
-  return userParams;
-}
-
+  Map<String, List<String>> get enabledParamsMap =>
+      resolveQueryParameters(Uri.parse(url), enabledParams);
 
   bool get hasContentTypeHeader => enabledHeadersMap.hasKeyContentType();
   bool get hasFormDataContentType => bodyContentType == ContentType.formdata;

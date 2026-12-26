@@ -70,7 +70,6 @@ void main() {
     let url = "https://api.apidash.dev/country/filtercodes";
     let query_params = [
         ("country", "United States"),
-        ("country", "India"),
     ];
     let response = client
         .get(url)

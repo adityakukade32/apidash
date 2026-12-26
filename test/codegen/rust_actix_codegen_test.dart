@@ -76,7 +76,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut request = client.get(url);    
     let query_params = [
         ("country", "United States"),
-        ("country", "India"),
     ];
     request = request.query(&query_params).unwrap();
     let mut response = request.send()

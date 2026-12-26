@@ -70,7 +70,6 @@ fetch(url, options)
       const expectedCode =
           r"""const url = new URL('https://api.apidash.dev/country/filtercodes'); 
 url.searchParams.append('country', 'United States');
-url.searchParams.append('country', 'India');
 const options = {
   method: 'GET'
 };

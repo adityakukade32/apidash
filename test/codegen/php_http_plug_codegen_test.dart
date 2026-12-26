@@ -77,7 +77,7 @@ use Http\Discovery\Psr18ClientDiscovery;
 
 $uri = "https://api.apidash.dev/country/filtercodes";
   $queryParams = [
-  'country' => ['United States', 'India']
+  'country' => ['United States']
   ];
   $queryString = http_build_query($queryParams, '', '&', PHP_QUERY_RFC3986);
   $queryString = preg_replace('/%5B[0-9]+%5D/', '', $queryString);

@@ -78,8 +78,7 @@ const config = {
   method: 'get',
   params: {
     "country": [
-      "United States",
-      "India"
+      "United States"
     ]
   },
   paramsSerializer: (params) => {
