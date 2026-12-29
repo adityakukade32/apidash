@@ -138,6 +138,8 @@ Models are defined using **Freezed** for immutability and **json_serializable** 
 
 The core HTTP request/response models (`HttpRequestModel`, `HttpResponseModel`) are defined in the `apidash_core` package.
 
+For HTTP headers and query parameters, `getEnabledRows` preserves absent and explicitly empty lists. Filtering a nonempty list with every row disabled returns `null`.
+
 ## Persistent Storage (Hive)
 
 API Dash uses Hive, a lightweight NoSQL database optimized for Flutter.

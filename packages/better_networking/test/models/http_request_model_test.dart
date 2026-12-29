@@ -26,6 +26,18 @@ void main() {
       expect(fromJson.headers?.first.name, 'Content-Type');
     });
 
+    test('preserves empty headers and params with empty enable flags', () {
+      const request = HttpRequestModel(
+        headers: [],
+        params: [],
+        isHeaderEnabledList: [],
+        isParamEnabledList: [],
+      );
+
+      expect(request.enabledHeaders, isEmpty);
+      expect(request.enabledParams, isEmpty);
+    });
+
     test('enabled headers and params map', () {
       const model = HttpRequestModel(
         headers: [

@@ -227,6 +227,7 @@ ref.read(requestSequenceProvider).add(id);
 
 - App models live in `lib/models/`.
 - Core HTTP, auth, and response models live in `packages/better_networking/`.
+- When testing `getEnabledRows`, distinguish empty input (an empty list) from a nonempty list with every row disabled (`null`).
 - Environment models live in `packages/apidash_core/`.
 - AI request models live in `packages/genai/`.
 - Models use Freezed/json_serializable unless there is an established local exception, such as `SettingsModel`.
